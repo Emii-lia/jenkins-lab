@@ -1,0 +1,23 @@
+image:
+  file: .gitpod.Dockerfile
+
+ports:
+    - port: 8080
+      onOpen: open-preview
+      name: Jenkins
+    - port: 9000
+      onOpen: open-preview
+      name: SonarQube
+    - port: 8081
+      onOpen: open-preview
+      name: Nexus
+
+tasks:
+  - name: Start Jenkins, SonarQube, and Nexus
+    command: |
+      docker-compose up -d
+      echo "Waiting for services to start..."
+      sleep 60
+      echo "Jenkins -> http://localhost:8080"
+      echo "SonarQube -> http://localhost:9000"
+        echo "Nexus -> http://localhost:8081"
